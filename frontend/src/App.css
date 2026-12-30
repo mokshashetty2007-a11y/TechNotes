@@ -1,0 +1,483 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1e293b;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* =========================
+   MAIN APP LAYOUT
+========================= */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #172554;
+  color: white;
+  padding: 28px 16px;
+}
+
+.sidebar h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  margin-bottom: 45px;
+  padding-left: 10px;
+}
+
+.sidebar h2 svg {
+  color: #60a5fa;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  margin-bottom: 12px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sidebar nav a:hover {
+  background: #253b70;
+  color: white;
+}
+
+.sidebar nav a.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.topbar h2 {
+  font-size: 25px;
+  color: #172554;
+}
+
+.topbar span {
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 9px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================
+   WELCOME SECTION
+========================= */
+
+.welcome {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  padding: 42px 35px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  color: white;
+  box-shadow: 0 8px 20px #2563eb25;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  color: #dbeafe;
+  font-size: 16px;
+}
+
+/* =========================
+   STATISTICS CARDS
+========================= */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #0000000a;
+  border: 1px solid #e8edf5;
+}
+
+.stats .card {
+  text-align: center;
+  border-top: 4px solid #2563eb;
+}
+
+.card h3 {
+  color: #64748b;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stats .card h1 {
+  margin-top: 15px;
+  color: #2563eb;
+  font-size: 38px;
+}
+
+/* =========================
+   REPAIR SECTION
+========================= */
+
+.repair-section {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0000000a;
+  border: 1px solid #e8edf5;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  color: #172554;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #cbd5e1;
+  padding: 13px 15px;
+  border-radius: 9px;
+  margin: 25px 0;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.search:focus-within {
+  border-color: #2563eb;
+  background: white;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  background: transparent;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty {
+  text-align: center;
+  padding: 55px 10px;
+  color: #64748b;
+}
+
+.empty svg {
+  color: #94a3b8;
+}
+
+.empty h3 {
+  margin: 15px 0 8px;
+  color: #334155;
+}
+
+/* =========================
+   TICKET FORM
+========================= */
+
+.ticket-form {
+  margin: 20px 0;
+  border: 1px solid #dbeafe;
+  background: #f8fbff;
+}
+
+.ticket-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-form label,
+.ticket-list label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ticket-form input,
+.ticket-form textarea,
+.ticket-list select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font-size: 14px;
+  outline: none;
+}
+
+.ticket-form input:focus,
+.ticket-form textarea:focus,
+.ticket-list select:focus {
+  border-color: #2563eb;
+}
+
+.ticket-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.ticket-form button[type="submit"] {
+  margin-top: 12px;
+  align-self: flex-start;
+}
+
+/* =========================
+   TICKET LIST
+========================= */
+
+.ticket-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ticket-list .card {
+  border-left: 4px solid #2563eb;
+}
+
+.ticket-list .card h3 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.ticket-list .card p {
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ticket-list label {
+  display: block;
+  margin: 15px 0 8px;
+}
+
+.ticket-list select {
+  cursor: pointer;
+}
+
+/* =========================
+   TICKET ACTIONS
+========================= */
+
+.ticket-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ticket-actions button {
+  flex: 1;
+  padding: 10px;
+}
+
+.ticket-actions button:last-child {
+  background: #dc2626;
+}
+
+.ticket-actions button:last-child:hover {
+  background: #b91c1c;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+  .main {
+    padding: 25px 20px;
+  }
+
+  .ticket-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 75px;
+    min-width: 75px;
+    padding: 20px 8px;
+  }
+
+  .sidebar h2 {
+    font-size: 0;
+    justify-content: center;
+    padding: 0;
+    margin-bottom: 35px;
+  }
+
+  .sidebar nav a {
+    font-size: 0;
+    justify-content: center;
+    padding: 14px 8px;
+  }
+
+  .main {
+    padding: 18px 12px;
+  }
+
+  .topbar h2 {
+    font-size: 20px;
+  }
+
+  .welcome {
+    padding: 28px 20px;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .repair-section {
+    padding: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .section-heading button {
+    padding: 10px 12px;
+  }
+
+  .ticket-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .topbar span {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+
+  .welcome h1 {
+    font-size: 21px;
+  }
+
+  .ticket-actions button {
+    font-size: 12px;
+  }
+}
