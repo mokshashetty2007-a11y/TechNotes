@@ -18,7 +18,8 @@ import SettingsPage from "./Settings";
 import "./App.css";
 
 const API_URL = "https://technotes-opoo.onrender.com/api";
-const CUSTOMER_API = "http://localhost:5000/api/customers";
+const TICKET_API = `${API_URL}/tickets`;
+const CUSTOMER_API = `${API_URL}/customers`;
 
 function App() {
   const [token, setToken] = useState(
@@ -63,7 +64,7 @@ function App() {
   // Fetch repair tickets
   const fetchTickets = async () => {
     try {
-      const response = await axios.get(API_URL);
+      const response = await axios.get(TICKET_API);
       setTickets(response.data);
     } catch (error) {
       console.error("Error fetching tickets:", error);
@@ -132,7 +133,7 @@ function App() {
     e.preventDefault();
 
     try {
-      const response = await axios.post(API_URL, formData);
+      const response = await axios.post(TICKET_API, formData);
 
       setTickets((prev) => [response.data, ...prev]);
 
@@ -167,7 +168,7 @@ function App() {
 
     try {
       const response = await axios.put(
-        `${API_URL}/${editingId}`,
+        `${TICKET_API}/${editingId}`,
         formData
       );
 
@@ -193,7 +194,7 @@ function App() {
   const handleStatusChange = async (id, newStatus) => {
     try {
       const response = await axios.put(
-        `${API_URL}/${id}`,
+        `${TICKET_API}/${id}`,
         { status: newStatus }
       );
 
@@ -219,7 +220,7 @@ function App() {
     }
 
     try {
-      await axios.delete(`${API_URL}/${id}`);
+      await axios.delete(`${TICKET_API}/${id}`);
 
       setTickets((prev) =>
         prev.filter((ticket) => ticket._id !== id)

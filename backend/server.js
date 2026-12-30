@@ -3,21 +3,34 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
+
 const customerRoutes = require("./routes/customerRoutes");
 const authRoutes = require("./routes/authRoutes");
-
 const ticketRoutes = require("./routes/ticketRoutes");
 
 const app = express();
 
+// Allowed frontend addresses
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://technotes-frontend-5l4f.onrender.com"
+];
+
+// CORS configuration
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:5173"
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  }
 }));
 
 app.use(express.json());
-app.use("/api/customers", customerRoutes);
 
-// Ticket routes
+// API routes
+app.use("/api/customers", customerRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/auth", authRoutes);
 

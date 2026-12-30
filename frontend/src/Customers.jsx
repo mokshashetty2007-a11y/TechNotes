@@ -1,10 +1,9 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Plus, Search, Pencil, Trash2, Users } from "lucide-react";
 import "./Customers.css";
 
-const API = "http://localhost:5000/api/customers";
+const API  = "https://technotes-opoo.onrender.com/api/customers";
 
 function Customers() {
   const [customers, setCustomers] = useState([]);
