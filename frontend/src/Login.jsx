@@ -15,7 +15,7 @@ function Login({ onLogin }) {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
+        "https://technotes-opoo.onrender.com/api/auth/login",
         { email, password }
       );
 

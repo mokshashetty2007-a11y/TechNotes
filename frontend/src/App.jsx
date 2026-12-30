@@ -17,7 +17,7 @@ import Customers from "./Customers";
 import SettingsPage from "./Settings";
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api/tickets";
+const API_URL = "https://technotes-opoo.onrender.com/api";
 const CUSTOMER_API = "http://localhost:5000/api/customers";
 
 function App() {
